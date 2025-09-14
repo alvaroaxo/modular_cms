@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\Modules\Media\Application\Console\MediaEnrichCommand;
+use App\Modules\Media\Application\Console\MediaSearchCommand;
+use App\Modules\Media\Application\Console\MediaUploadCommand;
 use App\Modules\Media\Application\MediaMetadataService;
 use App\Modules\Media\Contracts\MediaRepositoryInterface;
 use App\Modules\Media\Domain\MediaValidator;
@@ -30,6 +33,15 @@ class MediaServiceProvider extends ServiceProvider implements DeferrableProvider
         });
 
         $this->app->singleton(MediaMetadataService::class, fn () => new MediaMetadataService());
+    }
+
+    public function boot(): void
+    {
+        $this->commands([
+            MediaUploadCommand::class,
+            MediaSearchCommand::class,
+            MediaEnrichCommand::class,
+        ]);
     }
 
     public function provides(): array
